@@ -49,6 +49,10 @@ extern int curl_http_version;
 extern int no_concurrent_connects;
 extern unsigned int curl_conn_lifetime;
 
+/* SOCKS proxy parameters */
+extern char *socks_proxy;
+extern int socks_proxy_type;
+
 /* handle for use with synchronous reqs */
 extern CURL *sync_handle;
 

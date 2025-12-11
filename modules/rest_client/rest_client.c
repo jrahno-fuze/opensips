@@ -53,6 +53,10 @@ long curl_timeout = 20;
 char *ssl_capath;
 unsigned int max_transfer_size = 10240; /* KB (10MB) */
 
+/* SOCKS proxy parameters */
+char *socks_proxy; /* e.g., "localhost:8080" or "socks5://localhost:8080" */
+int socks_proxy_type = CURLPROXY_SOCKS5_HOSTNAME; /* Default: SOCKS5 with DNS resolution */
+
 /*
  * curl_multi_perform() may indicate a "try again" response even
  * when resuming transfers with pending data
@@ -205,6 +209,8 @@ static const param_export_t params[] = {
 	{ "enable_expect_100",	INT_PARAM, &enable_expect_100	},
 	{ "no_concurrent_connects",	INT_PARAM, &no_concurrent_connects	},
 	{ "curl_conn_lifetime",	INT_PARAM, &curl_conn_lifetime	},
+	{ "socks_proxy",		STR_PARAM, &socks_proxy			},
+	{ "socks_proxy_type",	INT_PARAM, &socks_proxy_type	},
 	{ 0, 0, 0 }
 };
 
